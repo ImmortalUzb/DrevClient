@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "svisuals",
+  "version": "${version}",
+  "name": "SVisuals",
+  "description": "A lightweight, customizable visual client-side mod.",
+  "authors": ["ImmortalUzb"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.svisuals.SVisualsClient"] },
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
