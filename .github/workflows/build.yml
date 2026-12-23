@@ -18,13 +18,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build AVENORA
         run: gradle build --no-daemon
-      - name: Verify distributable JAR
+      - name: Stage distributable JAR
+        shell: bash
         run: |
-          test -n "$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -print -quit)"
-          ls -lh build/libs/*.jar
+          set -euo pipefail
+          mkdir -p dist
+          jar_file="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$jar_file"
+          cp "$jar_file" dist/AVENORA-Fabric-1.21.11.jar
+          ls -lh dist/AVENORA-Fabric-1.21.11.jar
       - uses: actions/upload-artifact@v4
         with:
           name: AVENORA-Fabric-1.21.11
-          path: build/libs/*[!sources].jar
+          path: dist/AVENORA-Fabric-1.21.11.jar
           if-no-files-found: error
           retention-days: 30
