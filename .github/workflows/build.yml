@@ -1,7 +1,7 @@
-name: Build Grave Client
+name: Build AVENORA
 on:
   push:
-    branches: [ main ]
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -16,10 +16,15 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build Grave Client
+      - name: Build AVENORA
         run: gradle build --no-daemon
+      - name: Verify distributable JAR
+        run: |
+          test -n "$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -print -quit)"
+          ls -lh build/libs/*.jar
       - uses: actions/upload-artifact@v4
         with:
-          name: Grave-Client-Fabric-1.21.11
-          path: build/libs/*.jar
+          name: AVENORA-Fabric-1.21.11
+          path: build/libs/*[!sources].jar
           if-no-files-found: error
+          retention-days: 30
